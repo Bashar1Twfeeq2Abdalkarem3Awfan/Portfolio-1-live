@@ -956,3 +956,157 @@
         object-fit: cover;
     }
 }
+
+/* ===================================
+   Certifications Section - Mobile
+   =================================== */
+@media (max-width: 768px) {
+    .certifications-container {
+        gap: var(--spacing-lg);
+    }
+
+    .cert-category {
+        padding: var(--spacing-lg);
+        border-radius: var(--radius-md);
+    }
+
+    .cert-category-title {
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-md);
+        gap: var(--spacing-xs);
+    }
+
+    .cert-category-title i {
+        font-size: var(--font-size-2xl);
+    }
+
+    .cert-grid {
+        gap: var(--spacing-md);
+        grid-template-columns: 1fr;
+    }
+
+    .cert-card {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-sm);
+        gap: var(--spacing-sm);
+    }
+
+    .cert-icon {
+        width: 50px;
+        height: 50px;
+        font-size: var(--font-size-xl);
+        border-radius: var(--radius-sm);
+    }
+
+    .cert-title {
+        font-size: var(--font-size-base);
+        margin-bottom: 0.25rem;
+    }
+
+    .cert-issuer {
+        font-size: var(--font-size-xs);
+    }
+
+    .cert-date {
+        font-size: 0.625rem;
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .cert-skills {
+        gap: 0.25rem;
+    }
+
+    .cert-skill-tag {
+        padding: 0.188rem var(--spacing-xs);
+        font-size: 0.625rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .certifications-container {
+        gap: var(--spacing-md);
+    }
+
+    .cert-category {
+        padding: var(--spacing-md);
+    }
+
+    .cert-category-title {
+        font-size: var(--font-size-lg);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .cert-category-title i {
+        font-size: var(--font-size-xl);
+    }
+
+    .cert-grid {
+        gap: var(--spacing-sm);
+    }
+
+    .cert-card {
+        padding: var(--spacing-sm);
+        gap: var(--spacing-xs);
+    }
+
+    .cert-icon {
+        width: 40px;
+        height: 40px;
+        font-size: var(--font-size-lg);
+    }
+
+    .cert-title {
+        font-size: var(--font-size-sm);
+    }
+
+    .cert-issuer {
+        font-size: 0.625rem;
+    }
+
+    .cert-date {
+        font-size: 0.563rem;
+    }
+
+    .cert-skill-tag {
+        padding: 0.125rem 0.25rem;
+        font-size: 0.563rem;
+    }
+}
+
+/* ===================================
+   Loading Screen - Mobile
+   =================================== */
+@media (max-width: 768px) {
+    .loading-spinner {
+        width: 60px;
+        height: 60px;
+        border-width: 3px;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .loading-text {
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .loading-progress {
+        width: 150px;
+        height: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+    .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border-width: 2.5px;
+    }
+
+    .loading-text {
+        font-size: var(--font-size-2xl);
+    }
+
+    .loading-progress {
+        width: 120px;
+    }
+}

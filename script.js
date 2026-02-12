@@ -1,4 +1,21 @@
 // ===================================
+// Loading Screen
+// ===================================
+window.addEventListener('load', () => {
+    const loadingScreen = document.getElementById('loading-screen');
+    if (loadingScreen) {
+        // Add a small delay for better UX
+        setTimeout(() => {
+            loadingScreen.classList.add('hidden');
+            // Remove from DOM after transition
+            setTimeout(() => {
+                loadingScreen.remove();
+            }, 500);
+        }, 500);
+    }
+});
+
+// ===================================
 // Smooth Scrolling for Navigation Links
 // ===================================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -8,12 +25,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         if (target) {
             const navbarHeight = document.querySelector('.navbar').offsetHeight;
             const targetPosition = target.offsetTop - navbarHeight;
-            
+
             window.scrollTo({
                 top: targetPosition,
                 behavior: 'smooth'
             });
-            
+
             // Close mobile menu if open
             const navMenu = document.getElementById('navMenu');
             if (navMenu.classList.contains('active')) {
@@ -44,12 +61,12 @@ const navLinks = document.querySelectorAll('.nav-link');
 
 function updateActiveNavLink() {
     const scrollPosition = window.scrollY + 100;
-    
+
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
         const sectionHeight = section.offsetHeight;
         const sectionId = section.getAttribute('id');
-        
+
         if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
             navLinks.forEach(link => {
                 link.classList.remove('active');
@@ -104,7 +121,7 @@ function animateCounter(element, target, duration = 2000) {
     const start = 0;
     const increment = target / (duration / 16); // 60 FPS
     let current = start;
-    
+
     const timer = setInterval(() => {
         current += increment;
         if (current >= target) {
@@ -163,7 +180,7 @@ const contactForm = document.getElementById('contactForm');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        
+
         // Get form data
         const formData = {
             name: document.getElementById('name').value,
@@ -171,17 +188,17 @@ if (contactForm) {
             subject: document.getElementById('subject').value,
             message: document.getElementById('message').value
         };
-        
+
         // Here you would typically send the data to a server
         // For now, we'll just show a success message
         console.log('Form submitted:', formData);
-        
+
         // Show success message
         alert('شكراً لتواصلك! سأرد عليك في أقرب وقت ممكن.');
-        
+
         // Reset form
         contactForm.reset();
-        
+
         // In a real application, you would integrate with a service like:
         // - FormSpree: https://formspree.io/
         // - EmailJS: https://www.emailjs.com/
@@ -195,7 +212,7 @@ if (contactForm) {
 function typeWriter(element, text, speed = 100) {
     let i = 0;
     element.textContent = '';
-    
+
     function type() {
         if (i < text.length) {
             element.textContent += text.charAt(i);
@@ -203,7 +220,7 @@ function typeWriter(element, text, speed = 100) {
             setTimeout(type, speed);
         }
     }
-    
+
     type();
 }
 
@@ -352,10 +369,10 @@ function filterProjects(category) {
 // ===================================
 document.addEventListener('DOMContentLoaded', () => {
     console.log('✅ Portfolio initialized successfully!');
-    
+
     // Add any initialization code here
     updateActiveNavLink();
-    
+
     // Trigger initial animations
     setTimeout(() => {
         document.querySelectorAll('.fade-in').forEach(element => {
